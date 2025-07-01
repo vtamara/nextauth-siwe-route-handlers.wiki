@@ -18,3 +18,13 @@ We notice also:
    │
    └──── GET http://localhost:3000/api/auth/csrf 200 in 66ms (cache: MISS)
 ```
+
+# Integratin into learn.tg
+
+Upgrading and mixing slowly with learn.tg we were able to integrate in it auth with the next.js backend in the branch `swig` of that repository.
+
+To integrate with the RoR backend we have though as options:
+
+1. Share secret between next.js and RoR backend, keep using next.js for wallet integration and try to send the auth header in requests with axios.  In first tests, checking in chrome console we see it goes but it doesn't appear in the controller.
+2. Put the ROR as the AUTH backend that would have to answer some API requests
+3. 
