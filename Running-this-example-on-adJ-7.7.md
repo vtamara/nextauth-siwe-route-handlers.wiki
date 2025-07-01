@@ -21,6 +21,7 @@ We notice also:
 
 # Integratin into learn.tg
 
+# Stage 1 
 Upgrading and mixing slowly with learn.tg we were able to integrate in it auth with the next.js backend in the branch `swig` of that repository.
 
 To integrate with the RoR backend we have as options:
@@ -37,3 +38,10 @@ A proposal for the third one is to modify the auth api of next.js in order to:
 * Save in the localStorage and in the backend database the signature of JWT message as token (maybe as `authToken`).   In the backend database could be a niew filed in the users table: `authToken` locating each record with the wallet address (either as main or one of the secondary wallet addresses).
 * Send that token/signature in every authenticated AJAX request to the backend
 * In the backend compare the received token with the token stored in the database for the user of the address if it matches continue, otherwise error asking user to disconnect and connect again.
+
+
+
+# Stage 2
+
+
+We are advancing in the proposed way in the branch `authbd`
