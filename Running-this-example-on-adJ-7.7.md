@@ -23,10 +23,17 @@ We notice also:
 
 Upgrading and mixing slowly with learn.tg we were able to integrate in it auth with the next.js backend in the branch `swig` of that repository.
 
-To integrate with the RoR backend we have though as options:
+To integrate with the RoR backend we have as options:
 
-1. Share secret between next.js and RoR backend, keep using next.js for wallet integration and try to send the auth header in requests with axios.  In first tests, checking in chrome console we see it goes but it doesn't appear in the controller.
+1. Share secret between next.js and RoR backend, keep using next.js for wallet integration and try to send the auth header in AJAX requests.  In first tests, checking in chrome console we see it goes but it doesn't appear in the controller.  However this approached worked for us (with `fetch`) in https://github.com/pasosdeJesus/intercambiador/blob/main/frontend/src/TonProofApi.ts.
 2. Put the ROR as the AUTH backend that would have to answer some API requests
-
+3. Instead of JWT implement token authentication with the RoR backend.
 
 The second approach seems not to help with the first one that is more needed.
+The first one seems long.
+
+
+A proposal for the third one is to modify the auth api of next.js in order to:
+* Save in the localStorage and in the backend database the signature of JWT message as token (maybe as `authToken`).   In the backend database could be a niew filed in the users table: `authToken` locating each record with the wallet address (either as main or one of the secondary wallet addresses).
+* Send that token/signature in every authenticated AJAX request to the backend
+* In the backend compare the received token with the token stored in the database for the user of the address if it matches continue, otherwise error asking user to disconnect and connect again.
