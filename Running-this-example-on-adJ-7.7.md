@@ -8,3 +8,13 @@ This fork in the branch adJ:
 * Includes the mentioned fix
 * Upgrades dependencies
 * Works on adJ 7.7
+
+We notice also:
+
+* When we change the wallet it disconnects automatically, so it is necessary to connect and sign again with the new wallet.
+* After signing it produces two messages in the console of the backend:
+```
+-  ┌ POST /api/auth/callback/credentials 200 in 111ms
+   │
+   └──── GET http://localhost:3000/api/auth/csrf 200 in 66ms (cache: MISS)
+```
