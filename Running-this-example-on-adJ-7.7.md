@@ -44,4 +44,6 @@ A proposal for the third one is to modify the auth api of next.js in order to:
 # Stage 2
 
 
-We are advancing in the proposed way in the branch `authbd`
+We are advancing in the proposed way in the branch `authbd`.
+In the client we couldn't have the signature easily so we used the CSRF Token chosen by next server side.
+ 
